@@ -137,3 +137,13 @@ def test_sync_response_loop_preserves_terminal_tool_error(monkeypatch):
             verbose=False,
             max_iterations=1,
         )
+
+
+def test_llm_uses_the_canonical_durable_iteration_helper():
+    """llm.py and openai_client.py share one durable-iteration contract."""
+    from praisonaiagents.llm import llm as llm_module
+    from praisonaiagents.llm import openai_client
+    from praisonaiagents.tools.call_executor import _durable_iteration_kwargs
+
+    assert llm_module._durable_iteration_kwargs is _durable_iteration_kwargs
+    assert openai_client._durable_iteration_kwargs is _durable_iteration_kwargs
